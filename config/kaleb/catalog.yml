@@ -1,0 +1,125 @@
+# KALEB — the Chatwoot <-> everything connection catalog.
+#
+# One row per app a support team wants messages from. Every row maps onto a
+# channel Chatwoot already ships, so KALEB adds no new transport: it adds a
+# single catalog, a single connect call, and a connection registry that is
+# idempotent (re-connecting the same account updates, never duplicates).
+#
+# channel_classes      : the Rails STI classes Chatwoot stores in inboxes.channel_type
+#                        (authoritative -- used to reconcile existing inboxes)
+# channel_association  : the Account association used to CREATE it; null = native
+#                        OAuth wizard only (KALEB links to it instead of creating)
+# identity             : the attribute that makes a connection unique per account.
+#                        Re-connecting with the same value is a no-op update.
+# requires             : parameters the connect API demands
+version: 1
+providers:
+  - key: website_widget
+    name: Website live chat
+    category: Web & Site
+    blurb: Drop the Chatwoot widget on any site and take chats in-app.
+    channel_classes: ["Channel::WebWidget"]
+    channel_association: web_widgets
+    wizard_key: website
+    identity: website_url
+    requires: [website_url]
+
+  - key: api_bridge
+    name: Any app via API
+    category: Web & Site
+    blurb: Slack, Discord, Google Chat, Zapier or your own backend -- anything that can POST.
+    channel_classes: ["Channel::Api"]
+    channel_association: api_channels
+    wizard_key: api
+    identity: name
+    requires: [name]
+
+  - key: email_inbox
+    name: Email inbox
+    category: Email
+    blurb: Gmail, Microsoft 365 or any IMAP/SMTP mailbox.
+    channel_classes: ["Channel::Email"]
+    channel_association: email_channels
+    wizard_key: email
+    identity: email
+    requires: [email]
+
+  - key: whatsapp_cloud
+    name: WhatsApp Business
+    category: Messaging
+    blurb: WhatsApp Cloud API number.
+    channel_classes: ["Channel::Whatsapp"]
+    channel_association: whatsapp_channels
+    wizard_key: whatsapp
+    identity: phone_number
+    requires: [phone_number]
+
+  - key: telegram_bot
+    name: Telegram bot
+    category: Messaging
+    blurb: Point a Telegram bot at the inbox.
+    channel_classes: ["Channel::Telegram"]
+    channel_association: telegram_channels
+    wizard_key: telegram
+    identity: null
+    requires: [bot_token]
+
+  - key: line_official
+    name: LINE Official Account
+    category: Messaging
+    blurb: LINE Messaging API channel.
+    channel_classes: ["Channel::Line"]
+    channel_association: line_channels
+    wizard_key: line
+    identity: line_channel_id
+    requires: [line_channel_id, line_channel_secret, line_channel_token]
+
+  - key: facebook_page
+    name: Facebook Page & Messenger
+    category: Social
+    blurb: Page DMs and comments land as conversations.
+    channel_classes: ["Channel::FacebookPage"]
+    channel_association: null
+    wizard_key: facebook
+    identity: page_id
+    requires: []
+
+  - key: instagram_dm
+    name: Instagram DM
+    category: Social
+    blurb: Instagram Direct messages and mentions.
+    channel_classes: ["Channel::Instagram"]
+    channel_association: null
+    wizard_key: instagram
+    identity: instagram_id
+    requires: []
+
+  - key: tiktok_business
+    name: TikTok Business Messaging
+    category: Social
+    blurb: TikTok business direct messages.
+    channel_classes: ["Channel::Tiktok"]
+    channel_association: null
+    wizard_key: tiktok
+    identity: business_id
+    requires: []
+
+  - key: x_dm
+    name: X (Twitter) DM
+    category: Social
+    blurb: X direct messages on a profile.
+    channel_classes: ["Channel::TwitterProfile"]
+    channel_association: null
+    wizard_key: twitter
+    identity: profile_id
+    requires: []
+
+  - key: sms_phone
+    name: SMS
+    category: SMS & Voice
+    blurb: Twilio or Bandwidth number.
+    channel_classes: ["Channel::TwilioSms", "Channel::Sms"]
+    channel_association: null
+    wizard_key: sms
+    identity: phone_number
+    requires: []

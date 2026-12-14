@@ -349,6 +349,7 @@
     "AGENTS": "Agents",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Audit Logs",
+    "KALEB": "Connections",
     "INBOXES": "Inboxes",
     "WHATSAPP_TEMPLATES": "Templates",
     "NOTIFICATIONS": "Notifications",
@@ -1320,5 +1321,25 @@
       "CONFIRM_BUTTON_LABEL": "Delete",
       "CANCEL_BUTTON_LABEL": "Cancel"
     }
+  },
+  "KALEB": {
+    "TITLE": "KALEB connections",
+    "SUBTITLE": "Connect once. Every social, chat and site channel lands in one Chatwoot inbox set.",
+    "CONNECTED_COUNT": "{connected} / {total} connected",
+    "NEED_ATTENTION": "{count} need attention",
+    "LOADING": "Loading catalog…",
+    "RECHECK": "recheck",
+    "DISCONNECT": "disconnect",
+    "CONNECT": "Connect",
+    "SETUP_IN_CHATWOOT": "Set up in Chatwoot",
+    "CONNECTED": "Connected",
+    "CONNECTING": "Connecting…",
+    "CONNECT_ONCE": "Connect once",
+    "TOAST_CONNECTED": "{name} connected — messages now land in Chatwoot.",
+    "TOAST_DISCONNECTED": "Disconnected.",
+    "TOAST_RECHECK_FAILED": "Recheck failed",
+    "ERROR_CATALOG": "Could not load KALEB catalog",
+    "ERROR_CONNECT": "Could not connect {name}",
+    "ERROR_DISCONNECT": "Could not disconnect"
   }
 }

@@ -866,6 +866,13 @@ const menuItems = computed(() => {
             ]
           : []),
         {
+          name: 'Settings Kaleb',
+          label: t('SIDEBAR.KALEB'),
+          icon: 'i-lucide-plug',
+          activeOn: ['kaleb_index'],
+          to: accountScopedRoute('kaleb_index'),
+        },
+        {
           name: 'Settings Inboxes',
           label: t('SIDEBAR.INBOXES'),
           icon: 'i-lucide-inbox',
